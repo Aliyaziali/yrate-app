@@ -22,7 +22,8 @@ h2{font-size:19px;margin:18px 2px 12px}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .name{font-weight:700;font-size:16px}
 .sym{color:#888;font-size:12px;margin-top:3px;direction:ltr;text-align:right}
-.ic{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-weight:800;color:#f5c542;font-size:15px;flex:none}
+.ic{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-weight:800;color:#7a5200;font-size:13px;flex:none}
+.gold{background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5c542 55%,#b8860b);border:2px solid #8a6408;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
 .chg{margin-top:auto;font-size:14px;direction:ltr;text-align:right}
 .up{color:#4ade80}.down{color:#f87171}.flat{color:#888}
 .price{font-size:29px;font-weight:800;direction:ltr;text-align:right;margin-top:4px}
@@ -93,7 +94,7 @@ function card(key,name,sym,img,txt,unit){
  if(unit==="u"){price="$"+fmt(p,p<1?4:2);un="دلار";}
  else if(p>=1e6){price=fmt(p/1e6,2)+" M";un="تومان";}
  else{price=fmt(p);un="تومان";}
- const icon=img?`<img class="ic" src="${img}" alt="">`:`<div class="ic">${txt}</div>`;
+ const icon=img?`<img class="ic" src="${img}" alt="">`:`<div class="ic gold">${txt}</div>`;
  return `<div class="card"><div class="top"><div><div class="name">${name}</div><div class="sym">${sym}</div></div>${icon}</div>${chg}<div class="price">${price}</div><div class="unit">${un}</div></div>`;
 }
 function render(){
