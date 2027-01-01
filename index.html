@@ -3,57 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Y RATE</title>
+<title>Y RATE?!</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-body{background:#000;color:#fff;padding:76px 14px 110px}
-header{display:flex;align-items:center;gap:12px;margin:6px 2px 18px}
-header img{width:52px;height:52px;border-radius:14px}
-header h1{color:#f5c542;font-size:26px;letter-spacing:1px}
-header p{color:#aaa;font-size:13px}
-.live{margin-inline-start:auto;background:#1c1c1e;color:#4ade80;padding:6px 14px;border-radius:99px;font-size:13px}
-.tabs{display:flex;background:#1c1c1e;border-radius:99px;padding:5px;margin-bottom:20px}
-.tabs button{flex:1;border:0;background:transparent;color:#bbb;padding:13px;border-radius:99px;font-size:16px;font-weight:700;cursor:pointer}
-.tabs button.on{background:#f5c542;color:#000}
-h2{font-size:19px;margin:18px 2px 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#1c1c1e;border-radius:24px;padding:16px;min-height:150px;display:flex;flex-direction:column}
-.top{display:flex;justify-content:space-between;align-items:flex-start}
-.name{font-weight:700;font-size:16px}
-.sym{color:#888;font-size:12px;margin-top:3px;direction:ltr;text-align:right}
-.ic{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-weight:800;color:#7a5200;font-size:13px;flex:none}
-.gold{background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5c542 55%,#b8860b);border:2px solid #8a6408;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
-.chg{margin-top:auto;font-size:14px;direction:ltr;text-align:right}
-.up{color:#4ade80}.down{color:#f87171}.flat{color:#888}
-.price{font-size:29px;font-weight:800;direction:ltr;text-align:right;margin-top:4px}
-.unit{color:#888;font-size:12px;text-align:left}
-.bar{position:fixed;left:14px;right:14px;bottom:16px;background:rgba(28,28,30,.85);backdrop-filter:blur(14px);border:1px solid rgba(245,197,66,.35);box-shadow:0 8px 30px rgba(0,0,0,.6);border-radius:99px;padding:10px 18px;display:flex;align-items:center;gap:14px}
-.bar button{background:#f5c542;border:0;width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
-.bar div{flex:1;text-align:center;color:#ccc;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#000}
+body{background:#000;color:#fff;padding:76px 14px 118px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;font-weight:300}
+button{font-family:inherit;cursor:pointer}
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;direction:ltr;padding:4px 2px 20px}
+header h1{font-size:44px;font-weight:200;letter-spacing:.5px;line-height:1}
+.plus{width:56px;height:56px;border-radius:50%;border:0;background:#1c1c1e;color:#fff;font-size:34px;font-weight:200;line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
+.plus:active{background:#2c2c2e}
+/* grid + cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#1a1a1c;border:1px solid #262628;border-radius:30px;padding:20px;min-height:196px;display:flex;flex-direction:column;cursor:pointer;transition:transform .12s}
+.card:active{transform:scale(.975)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-size:16px;font-weight:400;line-height:1.35}
+.sym{color:#8e8e93;font-size:13px;margin-top:3px;direction:ltr;text-align:right;letter-spacing:.4px}
+.ic{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#2c2c2e;flex:none}
+.gold{display:flex;align-items:center;justify-content:center;font-weight:600;color:#7a5200;font-size:13px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5c542 55%,#b8860b);border:2px solid #8a6408;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
+.chg{margin-top:auto;font-size:16px;direction:ltr;text-align:left;font-weight:300}
+.up{color:#5fd08a}.down{color:#ff6b6b}.flat{color:#8e8e93}
+.price{font-size:37px;font-weight:250;direction:ltr;text-align:left;margin-top:5px;line-height:1.1;white-space:nowrap}
+.price .m{color:#8e8e93;font-size:24px}
+.unit{color:#8e8e93;font-size:12px;margin-top:5px;text-align:left;direction:ltr}
+.empty{grid-column:1/-1;text-align:center;color:#8e8e93;padding:60px 20px;font-size:16px;line-height:2}
+/* bottom pill */
+.bar{position:fixed;left:14px;right:14px;bottom:16px;z-index:20;background:rgba(28,28,30,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(245,197,66,.35);box-shadow:0 10px 34px rgba(0,0,0,.65);border-radius:99px;padding:10px 14px;display:flex;align-items:center;gap:12px}
+.bar button{background:#f5c542;border:0;width:50px;height:50px;border-radius:50%;font-size:22px;color:#000;flex:none;display:flex;align-items:center;justify-content:center}
+.bar button.spin{animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.bar .mid{flex:1;text-align:center;color:#d8d8dc;font-size:14px;line-height:1.5}
+.bar .mid span{color:#8e8e93;font-size:13px}
+/* slide-over picker */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;bottom:0;right:0;width:min(82vw,340px);background:#1a1a1c;z-index:31;transform:translateX(105%);transition:transform .3s cubic-bezier(.32,.72,.24,1);overflow-y:auto;padding:86px 8px 30px;box-shadow:-16px 0 44px rgba(0,0,0,.6)}
+.panel.on{transform:translateX(0)}
+.panel h3{font-size:15px;font-weight:400;color:#8e8e93;padding:20px 16px 8px}
+.row{display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:16px;cursor:pointer}
+.row:active{background:#262628}
+.row .ic{width:44px;height:44px}
+.row .rn{flex:1;font-size:16px}
+.row .rs{color:#8e8e93;font-size:12px;direction:ltr}
+.check{width:26px;height:26px;border-radius:50%;border:1.5px solid #48484a;flex:none;display:flex;align-items:center;justify-content:center;color:#000;font-size:15px;font-weight:700}
+.row.pinned .check{background:#f5c542;border-color:#f5c542}
+/* detail sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:32;background:#1c1c1e;border-radius:32px 32px 0 0;padding:26px 24px calc(26px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s cubic-bezier(.32,.72,.24,1);box-shadow:0 -16px 44px rgba(0,0,0,.6)}
+.sheet.on{transform:translateY(0)}
+.sheet .head{display:flex;align-items:center;gap:16px}
+.sheet .ic{width:64px;height:64px;font-size:16px}
+.sheet .sn{flex:1;text-align:center}
+.sheet .sn .name{font-size:19px}
+.sheet .sn .sym{text-align:center;font-size:14px}
+.x{width:48px;height:48px;border-radius:50%;border:0;background:#2c2c2e;color:#fff;font-size:20px;flex:none}
+.sheet .chg{margin-top:26px;font-size:18px}
+.sheet .price{font-size:52px;margin-top:6px}
+.sheet .unit{font-size:14px}
+.conv{margin-top:26px;background:#262628;border-radius:22px;padding:18px}
+.conv label{color:#8e8e93;font-size:14px;display:block;margin-bottom:10px}
+.conv input{width:100%;background:#1a1a1c;border:1px solid #3a3a3c;border-radius:14px;color:#fff;font-size:22px;font-weight:300;padding:13px 16px;direction:ltr;text-align:left;outline:none}
+.conv input:focus{border-color:#f5c542}
+.conv .res{margin-top:14px;font-size:20px;direction:ltr;text-align:left}
+.conv .res small{color:#8e8e93;font-size:14px}
 </style>
 </head>
 <body>
 <header>
-<img src="logo.jpg" alt="">
-<div><h1>Y RATE</h1><p>⚡ هر لحظه، هر قیمت</p></div>
-<span class="live">● زنده</span>
+<h1>Y RATE?!</h1>
+<button class="plus" id="plusBtn" aria-label="افزودن">+</button>
 </header>
-<div class="tabs">
-<button id="t1" class="on" onclick="show(0)">طلا و ارز</button>
-<button id="t2" onclick="show(1)">کریپتو</button>
-</div>
-<div id="gold"></div>
-<div id="crypto" style="display:none"></div>
+<div class="grid" id="grid"></div>
+
 <div class="bar">
-<button onclick="load()">↻</button>
-<div>آخرین بروزرسانی<br><span id="upd">…</span></div>
+<button id="refreshBtn" aria-label="بروزرسانی">↻</button>
+<div class="mid">آخرین بروزرسانی<br><span id="upd">…</span></div>
 </div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel"></aside>
+<section class="sheet" id="sheet"></section>
+
 <script>
-const F=(c)=>`https://flagcdn.com/w160/${c}.png`;
-const C=(s)=>`https://cdn.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/${s}.svg`;
-const SECTIONS=[
- ["🥇 طلا و سکه",[
+const F=c=>`https://flagcdn.com/w160/${c}.png`;
+const C=s=>`https://cdn.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/svg/color/${s}.svg`;
+const TON="https://s2.coinmarketcap.com/static/img/coins/64x64/11419.png";
+/* key, fa name, symbol, icon url (null=gold), gold text, unit: t=toman(rial/10) u=usd */
+const GROUPS=[
+ ["ارزها",[
+  ["price_dollar_rl","دلار آمریکا","USD",F("us"),null,"t"],
+  ["price_eur","یورو","EUR",F("eu"),null,"t"],
+  ["price_gbp","پوند انگلیس","GBP",F("gb"),null,"t"],
+  ["price_aed","درهم امارات","AED",F("ae"),null,"t"],
+  ["price_try","لیر ترکیه","TRY",F("tr"),null,"t"],
+  ["price_cny","یوان چین","CNY",F("cn"),null,"t"],
+  ["price_iqd","دینار عراق","IQD",F("iq"),null,"t"],
+  ["crypto-tether-irr","تتر","USDT",C("usdt"),null,"t"]]],
+ ["طلا و سکه",[
   ["mesghal","مثقال طلا","MITHQAL",null,"مثقال","t"],
   ["geram18","طلای ۱۸ عیار","GRAM 18K",null,"18","t"],
   ["geram24","طلای ۲۴ عیار","GRAM 24K",null,"24","t"],
@@ -62,69 +110,139 @@ const SECTIONS=[
   ["sekeb","سکه بهار آزادی","BAHAR",null,"سکه","t"],
   ["nim","نیم‌سکه","HALF",null,"نیم","t"],
   ["rob","ربع‌سکه","QUARTER",null,"ربع","t"]]],
- ["💵 ارز",[
-  ["price_dollar_rl","دلار آمریکا","USD",F("us"),null,"t"],
-  ["crypto-tether-irr","تتر","USDT",C("usdt"),null,"t"],
-  ["price_eur","یورو","EUR",F("eu"),null,"t"],
-  ["price_gbp","پوند انگلیس","GBP",F("gb"),null,"t"],
-  ["price_aed","درهم امارات","AED",F("ae"),null,"t"],
-  ["price_try","لیر ترکیه","TRY",F("tr"),null,"t"],
-  ["price_cny","یوان چین","CNY",F("cn"),null,"t"],
-  ["price_iqd","دینار عراق","IQD",F("iq"),null,"t"]]]];
-const CRYPTO=[
- ["crypto-bitcoin","بیت‌کوین","BTC",C("btc")],
- ["crypto-ethereum","اتریوم","ETH",C("eth")],
- ["crypto-binance-coin","بایننس‌کوین","BNB",C("bnb")],
- ["crypto-solana","سولانا","SOL",C("sol")],
- ["crypto-ripple","ریپل","XRP",C("xrp")],
- ["crypto-dogecoin","دوج‌کوین","DOGE",C("doge")],
- ["crypto-cardano","کاردانو","ADA",C("ada")],
- ["crypto-toncoin","تون‌کوین","TON","https://s2.coinmarketcap.com/static/img/coins/64x64/11419.png"],
- ["crypto-tron","ترون","TRX",C("trx")]];
-let D=null;
+ ["کریپتو",[
+  ["crypto-bitcoin","بیت‌کوین","BTC",C("btc"),null,"u"],
+  ["crypto-ethereum","اتریوم","ETH",C("eth"),null,"u"],
+  ["crypto-binance-coin","بایننس‌کوین","BNB",C("bnb"),null,"u"],
+  ["crypto-solana","سولانا","SOL",C("sol"),null,"u"],
+  ["crypto-ripple","ریپل","XRP",C("xrp"),null,"u"],
+  ["crypto-dogecoin","دوج‌کوین","DOGE",C("doge"),null,"u"],
+  ["crypto-cardano","کاردانو","ADA",C("ada"),null,"u"],
+  ["crypto-toncoin","تون‌کوین","TON",TON,null,"u"],
+  ["crypto-tron","ترون","TRX",C("trx"),null,"u"]]]];
+const ITEMS={};
+GROUPS.forEach(([,list])=>list.forEach(i=>ITEMS[i[0]]={key:i[0],name:i[1],sym:i[2],img:i[3],txt:i[4],unit:i[5]}));
+const DEFAULT_PIN=["price_dollar_rl","price_eur","crypto-tether-irr","mesghal","geram18","price_aed","price_iqd","price_cny"];
+let pinned;
+try{pinned=JSON.parse(localStorage.getItem("yrate-pinned"))||null}catch(e){pinned=null}
+if(!Array.isArray(pinned))pinned=[...DEFAULT_PIN];
+pinned=pinned.filter(k=>ITEMS[k]);
+let D=null, sheetKey=null;
+const $=id=>document.getElementById(id);
 const num=s=>parseFloat(String(s).replace(/,/g,""))||0;
 const fmt=(v,d=0)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
-function card(key,name,sym,img,txt,unit){
- const r=D.items[key]; if(!r) return "";
- let p=num(r.p); if(unit==="t") p/=10;
+const tetherToman=()=>D?num((D.items["crypto-tether-irr"]||{}).p)/10:0;
+function priceOf(it){
+ const r=D&&D.items[it.key]; if(!r)return null;
+ const p=num(r.p);
+ return it.unit==="t"?p/10:p;
+}
+function priceHTML(it){
+ const p=priceOf(it); if(p===null)return "—";
+ if(it.unit==="u")return "$"+fmt(p,p<1?4:2);
+ if(p>=1e6)return fmt(p/1e6,3).replace(/0+$/,"").replace(/\.$/,"")+'<span class="m">M</span>';
+ return fmt(p);
+}
+function unitText(it){
+ if(it.unit==="t")return "تومان";
+ const p=priceOf(it),t=tetherToman();
+ return p!==null&&t?`≈ ${fmt(p*t)} تومان`:"دلار";
+}
+function changeHTML(it){
+ const r=D&&D.items[it.key]; if(!r)return `<div class="chg flat">—</div>`;
  const dp=parseFloat(r.dp)||0;
- const chg=dp===0?`<div class="chg flat">— بدون تغییر</div>`
-  :`<div class="chg ${r.dt==="high"?"up":"down"}">${r.dt==="high"?"▲":"▼"} ${Math.abs(dp)}%</div>`;
- let price,un;
- if(unit==="u"){price="$"+fmt(p,p<1?4:2);un="دلار";}
- else if(p>=1e6){price=fmt(p/1e6,2)+" M";un="تومان";}
- else{price=fmt(p);un="تومان";}
- const icon=img?`<img class="ic" src="${img}" alt="">`:`<div class="ic gold">${txt}</div>`;
- return `<div class="card"><div class="top"><div><div class="name">${name}</div><div class="sym">${sym}</div></div>${icon}</div>${chg}<div class="price">${price}</div><div class="unit">${un}</div></div>`;
+ if(dp===0)return `<div class="chg flat">—</div>`;
+ const up=r.dt==="high", p=priceOf(it);
+ let abs="";
+ if(p!==null){
+  const a=Math.abs(p*dp/(100+(up?dp:-dp)));
+  abs=" "+fmt(a,a<1?4:a<100?2:0);
+ }
+ return `<div class="chg ${up?"up":"down"}">${up?"↑":"↓"}${abs} <small>(${Math.abs(dp)}%)</small></div>`;
 }
+const iconHTML=(it,cls="ic")=>it.img
+ ?`<img class="${cls}" src="${it.img}" alt="" loading="lazy">`
+ :`<div class="${cls} gold">${it.txt}</div>`;
 function render(){
- document.getElementById("gold").innerHTML=SECTIONS.map(([t,items])=>
-  `<h2>${t}</h2><div class="grid">${items.map(i=>card(...i)).join("")}</div>`).join("");
- const tether=num((D.items["crypto-tether-irr"]||{}).p)/10;
- document.getElementById("crypto").innerHTML=`<h2>🪙 کریپتو</h2><div class="grid">`+
-  CRYPTO.map(([k,n,s,img])=>{
-   const r=D.items[k]; if(!r) return "";
-   const p=num(r.p),dp=parseFloat(r.dp)||0;
-   const chg=dp===0?`<div class="chg flat">— بدون تغییر</div>`
-    :`<div class="chg ${r.dt==="high"?"up":"down"}">${r.dt==="high"?"▲":"▼"} ${Math.abs(dp)}%</div>`;
-   return `<div class="card"><div class="top"><div><div class="name">${n}</div><div class="sym">${s}</div></div><img class="ic" src="${img}" alt=""></div>${chg}<div class="price">$${fmt(p,p<1?4:2)}</div><div class="unit">≈ ${fmt(p*tether)} تومان</div></div>`;
-  }).join("")+`</div>`;
- document.getElementById("upd").textContent=new Date(D.updated).toLocaleString("fa-IR");
+ const grid=$("grid");
+ if(!pinned.length){
+  grid.innerHTML=`<div class="empty">هنوز چیزی انتخاب نکردی.<br>با دکمه + ارز و طلای دلخواهت رو اضافه کن.</div>`;
+ }else{
+  grid.innerHTML=pinned.map(k=>{
+   const it=ITEMS[k];
+   return `<div class="card" data-key="${k}">
+    <div class="top"><div><div class="name">${it.name}</div><div class="sym">${it.sym}</div></div>${iconHTML(it)}</div>
+    ${changeHTML(it)}
+    <div class="price">${priceHTML(it)}</div>
+    <div class="unit">${unitText(it)}</div>
+   </div>`;
+  }).join("");
+ }
+ grid.querySelectorAll(".card").forEach(c=>c.onclick=()=>openSheet(c.dataset.key));
+ if(D)$("upd").textContent=new Date(D.updated).toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"});
+ renderPanel();
+ if(sheetKey)fillSheet(sheetKey,false);
 }
+function renderPanel(){
+ $("panel").innerHTML=GROUPS.map(([title,list])=>
+  `<h3>${title}</h3>`+list.map(i=>{
+   const it=ITEMS[i[0]], on=pinned.includes(it.key);
+   return `<div class="row${on?" pinned":""}" data-key="${it.key}">
+    ${iconHTML(it)}
+    <div class="rn">${it.name}<div class="rs">${it.sym}</div></div>
+    <div class="check">${on?"✓":""}</div>
+   </div>`;
+  }).join("")
+ ).join("");
+ $("panel").querySelectorAll(".row").forEach(r=>r.onclick=()=>{
+  const k=r.dataset.key;
+  pinned=pinned.includes(k)?pinned.filter(x=>x!==k):[...pinned,k];
+  try{localStorage.setItem("yrate-pinned",JSON.stringify(pinned))}catch(e){}
+  render();
+ });
+}
+function fillSheet(key,resetInput=true){
+ const it=ITEMS[key], p=priceOf(it);
+ const prev=resetInput?"1":($("convInput")?$("convInput").value:"1");
+ $("sheet").innerHTML=`
+  <div class="head">${iconHTML(it)}
+   <div class="sn"><div class="name">${it.name}</div><div class="sym">${it.sym}</div></div>
+   <button class="x" id="sheetX" aria-label="بستن">✕</button></div>
+  ${changeHTML(it)}
+  <div class="price">${priceHTML(it)}</div>
+  <div class="unit">${unitText(it)}</div>
+  <div class="conv">
+   <label>تبدیل به تومان — مقدار ${it.name} رو وارد کن</label>
+   <input id="convInput" type="number" inputmode="decimal" min="0" step="any" value="${prev}">
+   <div class="res" id="convRes"></div>
+  </div>`;
+ $("sheetX").onclick=closeSheet;
+ const inp=$("convInput"), res=$("convRes");
+ const calc=()=>{
+  const amt=parseFloat(inp.value)||0;
+  if(p===null){res.textContent="—";return}
+  const toman=it.unit==="t"?amt*p:amt*p*tetherToman();
+  res.innerHTML=`${fmt(toman)} <small>تومان</small>`;
+ };
+ inp.oninput=calc; calc();
+}
+function openSheet(key){sheetKey=key;fillSheet(key);$("scrim").classList.add("on");$("sheet").classList.add("on")}
+function closeSheet(){sheetKey=null;$("sheet").classList.remove("on");if(!$("panel").classList.contains("on"))$("scrim").classList.remove("on")}
+function openPanel(){$("scrim").classList.add("on");$("panel").classList.add("on")}
+function closePanel(){$("panel").classList.remove("on");if(!sheetKey)$("scrim").classList.remove("on")}
+$("plusBtn").onclick=openPanel;
+$("scrim").onclick=()=>{closePanel();closeSheet()};
 async function load(){
+ const btn=$("refreshBtn"); btn.classList.add("spin");
  try{
   const r=await fetch("prices.json?t="+Date.now());
   D=await r.json(); render();
- }catch(e){}
+ }catch(e){ if(!D)$("upd").textContent="اتصال برقرار نشد"; }
+ btn.classList.remove("spin");
 }
-function show(i){
- document.getElementById("gold").style.display=i?"none":"";
- document.getElementById("crypto").style.display=i?"":"none";
- document.getElementById("t1").className=i?"":"on";
- document.getElementById("t2").className=i?"on":"";
-}
-if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
-load(); setInterval(load,60000);
+$("refreshBtn").onclick=load;
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
+render(); load(); setInterval(load,60000);
 </script>
 </body>
 </html>
