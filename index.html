@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Y RATE</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{background:#000;color:#fff;padding:16px 14px 110px}
+header{display:flex;align-items:center;gap:12px;margin:6px 2px 18px}
+header img{width:52px;height:52px;border-radius:14px}
+header h1{color:#f5c542;font-size:26px;letter-spacing:1px}
+header p{color:#aaa;font-size:13px}
+.live{margin-inline-start:auto;background:#1c1c1e;color:#4ade80;padding:6px 14px;border-radius:99px;font-size:13px}
+.tabs{display:flex;background:#1c1c1e;border-radius:99px;padding:5px;margin-bottom:20px}
+.tabs button{flex:1;border:0;background:transparent;color:#bbb;padding:13px;border-radius:99px;font-size:16px;font-weight:700;cursor:pointer}
+.tabs button.on{background:#f5c542;color:#000}
+h2{font-size:19px;margin:18px 2px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1c1c1e;border-radius:24px;padding:16px;min-height:150px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.name{font-weight:700;font-size:16px}
+.sym{color:#888;font-size:12px;margin-top:3px;direction:ltr;text-align:right}
+.ic{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-weight:800;color:#f5c542;font-size:15px;flex:none}
+.chg{margin-top:auto;font-size:14px;direction:ltr;text-align:right}
+.up{color:#4ade80}.down{color:#f87171}.flat{color:#888}
+.price{font-size:29px;font-weight:800;direction:ltr;text-align:right;margin-top:4px}
+.unit{color:#888;font-size:12px;text-align:left}
+.bar{position:fixed;left:14px;right:14px;bottom:16px;background:#1c1c1e;border-radius:99px;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.bar button{background:#f5c542;border:0;width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;flex:none}
+.bar div{flex:1;text-align:center;color:#ccc;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.jpg" alt="">
+<div><h1>Y RATE</h1><p>⚡ هر لحظه، هر قیمت</p></div>
+<span class="live">● زنده</span>
+</header>
+<div class="tabs">
+<button id="t1" class="on" onclick="show(0)">طلا و ارز</button>
+<button id="t2" onclick="show(1)">کریپتو</button>
+</div>
+<div id="gold"></div>
+<div id="crypto" style="display:none"></div>
+<div class="bar">
+<button onclick="load()">↻</button>
+<div>آخرین بروزرسانی<br><span id="upd">…</span></div>
+</div>
+<script>
+const F=(c)=>`https://flagcdn.com/w160/${c}.png`;
+const C=(s)=>`https://cdn.jsdelivr.net/gh/atomiclabs/cryptocurrency-icons@1a63530e374711a9614131f54cf04a55cbe85f7a45c8f/svg/color/${s}.svg`;
+const SECTIONS=[
+ ["🥇 طلا و سکه",[
+  ["mesghal","مثقال طلا","MITHQAL",null,"مثقال","t"],
+  ["geram18","طلای ۱۸ عیار","GRAM 18K",null,"18","t"],
+  ["geram24","طلای ۲۴ عیار","GRAM 24K",null,"24","t"],
+  ["ons","اونس جهانی","OUNCE",null,"oz","u"],
+  ["sekee","سکه امامی","EMAMI",null,"سکه","t"],
+  ["sekeb","سکه بهار آزادی","BAHAR",null,"سکه","t"],
+  ["nim","نیم‌سکه","HALF",null,"نیم","t"],
+  ["rob","ربع‌سکه","QUARTER",null,"ربع","t"]]],
+ ["💵 ارز",[
+  ["price_dollar_rl","دلار آمریکا","USD",F("us"),null,"t"],
+  ["crypto-tether-irr","تتر","USDT",C("usdt"),null,"t"],
+  ["price_eur","یورو","EUR",F("eu"),null,"t"],
+  ["price_gbp","پوند انگلیس","GBP",F("gb"),null,"t"],
+  ["price_aed","درهم امارات","AED",F("ae"),null,"t"],
+  ["price_try","لیر ترکیه","TRY",F("tr"),null,"t"],
+  ["price_cny","یوان چین","CNY",F("cn"),null,"t"],
+  ["price_iqd","دینار عراق","IQD",F("iq"),null,"t"]]]];
+const CRYPTO=[
+ ["crypto-bitcoin","بیت‌کوین","BTC",C("btc")],
+ ["crypto-ethereum","اتریوم","ETH",C("eth")],
+ ["crypto-binance-coin","بایننس‌کوین","BNB",C("bnb")],
+ ["crypto-solana","سولانا","SOL",C("sol")],
+ ["crypto-ripple","ریپل","XRP",C("xrp")],
+ ["crypto-dogecoin","دوج‌کوین","DOGE",C("doge")],
+ ["crypto-cardano","کاردانو","ADA",C("ada")],
+ ["crypto-toncoin","تون‌کوین","TON",C("ton")],
+ ["crypto-tron","ترون","TRX",C("trx")]];
+let D=null;
+const num=s=>parseFloat(String(s).replace(/,/g,""))||0;
+const fmt=(v,d=0)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+function card(key,name,sym,img,txt,unit){
+ const r=D.items[key]; if(!r) return "";
+ let p=num(r.p); if(unit==="t") p/=10;
+ const dp=parseFloat(r.dp)||0;
+ const chg=dp===0?`<div class="chg flat">— بدون تغییر</div>`
+  :`<div class="chg ${r.dt==="high"?"up":"down"}">${r.dt==="high"?"▲":"▼"} ${Math.abs(dp)}%</div>`;
+ let price,un;
+ if(unit==="u"){price="$"+fmt(p,p<1?4:2);un="دلار";}
+ else if(p>=1e6){price=fmt(p/1e6,2)+" M";un="تومان";}
+ else{price=fmt(p);un="تومان";}
+ const icon=img?`<img class="ic" src="${img}" alt="">`:`<div class="ic">${txt}</div>`;
+ return `<div class="card"><div class="top"><div><div class="name">${name}</div><div class="sym">${sym}</div></div>${icon}</div>${chg}<div class="price">${price}</div><div class="unit">${un}</div></div>`;
+}
+function render(){
+ document.getElementById("gold").innerHTML=SECTIONS.map(([t,items])=>
+  `<h2>${t}</h2><div class="grid">${items.map(i=>card(...i)).join("")}</div>`).join("");
+ const tether=num((D.items["crypto-tether-irr"]||{}).p)/10;
+ document.getElementById("crypto").innerHTML=`<h2>🪙 کریپتو</h2><div class="grid">`+
+  CRYPTO.map(([k,n,s,img])=>{
+   const r=D.items[k]; if(!r) return "";
+   const p=num(r.p),dp=parseFloat(r.dp)||0;
+   const chg=dp===0?`<div class="chg flat">— بدون تغییر</div>`
+    :`<div class="chg ${r.dt==="high"?"up":"down"}">${r.dt==="high"?"▲":"▼"} ${Math.abs(dp)}%</div>`;
+   return `<div class="card"><div class="top"><div><div class="name">${n}</div><div class="sym">${s}</div></div><img class="ic" src="${img}" alt=""></div>${chg}<div class="price">$${fmt(p,p<1?4:2)}</div><div class="unit">≈ ${fmt(p*tether)} تومان</div></div>`;
+  }).join("")+`</div>`;
+ document.getElementById("upd").textContent=new Date(D.updated).toLocaleString("fa-IR");
+}
+async function load(){
+ try{
+  const r=await fetch("prices.json?t="+Date.now());
+  D=await r.json(); render();
+ }catch(e){}
+}
+function show(i){
+ document.getElementById("gold").style.display=i?"none":"";
+ document.getElementById("crypto").style.display=i?"":"none";
+ document.getElementById("t1").className=i?"":"on";
+ document.getElementById("t2").className=i?"on":"";
+}
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
+load(); setInterval(load,60000);
+</script>
+</body>
+</html>
